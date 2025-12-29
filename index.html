@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Math Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="text-align:center;font-family:Arial">
+
+<h2>Math Quiz</h2>
+<p id="q"></p>
+
+<div>
+<button onclick="check(0)">0</button>
+<button onclick="check(1)">1</button>
+<button onclick="check(2)">2</button>
+<button onclick="check(3)">3</button>
+<button onclick="check(4)">4</button><br><br>
+<button onclick="check(5)">5</button>
+<button onclick="check(6)">6</button>
+<button onclick="check(7)">7</button>
+<button onclick="check(8)">8</button>
+<button onclick="check(9)">9</button>
+</div>
+
+<p id="r"></p>
+
+<script>
+let ans;
+function newQ(){
+ let a=Math.floor(Math.random()*10);
+ let b=Math.floor(Math.random()*10);
+ ans=a+b;
+ document.getElementById("q").innerHTML=a+" + "+b+" = ?";
+ document.getElementById("r").innerHTML="";
+}
+function check(x){
+ if(x===ans){
+  document.getElementById("r").innerHTML="Correct ✅";
+  newQ();
+ }else{
+  document.getElementById("r").innerHTML="Wrong ❌";
+ }
+}
+newQ();
+</script>
+
+</body>
+</html>
